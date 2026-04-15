@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Album de fotos</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Floating deco -->
+<div class="deco" style="top:12%;left:5%;font-size:38px;animation-delay:0s;">🎀</div>
+<div class="deco" style="top:20%;right:6%;font-size:30px;animation-delay:1.4s;">🌸</div>
+<div class="deco" style="top:70%;left:7%;font-size:34px;animation-delay:2.5s;">💕</div>
+<div class="deco" style="top:60%;right:5%;font-size:40px;animation-delay:0.8s;">⭐</div>
+<div class="deco" style="top:85%;left:40%;font-size:28px;animation-delay:3.2s;">🌷</div>
+<div class="deco" style="top:5%;right:30%;font-size:26px;animation-delay:1.8s;">✨</div>
+
+<!-- Music -->
+<button id="music-btn" onclick="toggleMusic()" title="Música">🎵</button>
+<audio id="bg-music" loop>
+  <source src="musica/Hachimi mr biao tiktok version.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Header -->
+<header>
+  <div class="logo-ribbon">
+    <span class="melody-icon"><img src="img/myMelody.png" alt="My Melody"></span>
+    <h1>Album de fotos</h1>
+    <span class="melody-icon" style="animation-delay:1s;">🎀</span>
+  </div>
+</header>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <label for="photo-upload" class="btn btn-primary">
+    ✦ Agregar Foto
+  </label>
+  <input type="file" id="photo-upload" accept="image/*" multiple>
+  <button class="btn btn-ghost" onclick="addTestPhoto()">🎀 Foto de prueba</button>
+</div>
+
+<!-- Book -->
+<div class="scene-wrap">
+  <button class="nav-btn" onclick="prevPage()" title="Página anterior">◀</button>
+
+  <div class="scene">
+    <div class="left-bg"></div>
+    <div class="book" id="book"></div>
+  </div>
+
+  <button class="nav-btn" onclick="nextPage()" title="Siguiente página">▶</button>
+</div>
+
+<div class="page-counter" id="page-counter">Portada</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<div class="photo-modal hidden" id="photo-modal" onclick="modalClick(event)">
+  <div class="photo-modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <img id="modal-img" alt="Foto ampliada">
+    <p id="modal-caption"></p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
